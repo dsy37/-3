@@ -1,80 +1,161 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>动漫推荐墙 - Anime Recommendation Wall</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Noto Sans SC', sans-serif;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      min-height: 100vh;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate-float { animation: float 3s ease-in-out infinite; }
-    .animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于站长 - 丁思雨</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { font-family: 'Noto Sans SC', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; }
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(168,85,247,0.3); }
+</style>
 </head>
 <body>
-  <header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-purple-900/95 via-indigo-900/95 to-purple-900/95 backdrop-blur-md shadow-lg">
-    <div class="container mx-auto px-4 py-4">
-      <div class="flex items-center justify-between flex-wrap gap-3">
-        <div class="flex items-center gap-3">
-          <span class="text-3xl animate-float">🎬</span>
-          <h1 class="text-xl font-bold bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-            动漫推荐墙
-          </h1>
-        </div>
-        <nav class="flex items-center gap-2 flex-wrap">
-          <button id="filter-all" class="filter-btn px-3 py-1.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full text-sm font-medium">全部</button>
-          <button id="filter-action" class="filter-btn px-3 py-1.5 bg-gray-800/80 text-gray-300 rounded-full text-sm font-medium hover:bg-orange-500/20">🔥 热血</button>
-          <button id="filter-fantasy" class="filter-btn px-3 py-1.5 bg-gray-800/80 text-gray-300 rounded-full text-sm font-medium hover:bg-purple-500/20">🧙 奇幻</button>
-          <button id="filter-comedy" class="filter-btn px-3 py-1.5 bg-gray-800/80 text-gray-300 rounded-full text-sm font-medium hover:bg-cyan-500/20">😄 喜剧</button>
-          <button id="filter-drama" class="filter-btn px-3 py-1.5 bg-gray-800/80 text-gray-300 rounded-full text-sm font-medium hover:bg-pink-500/20">🎭 剧情</button>
-          <a href="resume.html" class="px-3 py-1.5 bg-gray-800/80 text-gray-300 rounded-full text-sm font-medium hover:bg-green-500/20">👤 关于站长</a>
-        </nav>
-      </div>
-      <div class="mt-4 flex gap-3">
-        <input id="search-input" type="text" placeholder="🔍 搜索动漫..." class="flex-1 px-4 py-2 bg-gray-800/80 border border-gray-700 rounded-full text-white placeholder-gray-400 focus:outline-none focus:border-purple-500">
-        <select id="sort-select" class="bg-gray-800/80 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-purple-500">
-          <option value="default">默认顺序</option>
-          <option value="name-asc">名称升序</option>
-          <option value="name-desc">名称降序</option>
-          <option value="rating-desc">评分最高</option>
-          <option value="rating-asc">评分最低</option>
-          <option value="likes-desc">点赞最多</option>
-        </select>
-      </div>
-    </div>
-  </header>
+<header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-purple-900/95 via-indigo-900/95 to-purple-900/95 backdrop-blur-md shadow-lg">
+<div class="container mx-auto px-4 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-3xl">🎬</span>
+<h1 class="text-xl font-bold bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">动漫推荐墙</h1>
+</div>
+<a href="index.html" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full text-sm font-medium">返回首页</a>
+</div>
+</header>
 
-  <main class="pt-32 px-4 pb-12">
-    <div class="container mx-auto">
-      <div id="anime-container" class="space-y-12">
-        <div class="text-center py-12 text-gray-400">加载中...</div>
-      </div>
-    </div>
-  </main>
+<main class="pt-24 pb-12 px-4">
+<div class="container mx-auto max-w-5xl">
 
-  <footer class="bg-gray-900/80 border-t border-gray-800 py-6">
-    <div class="container mx-auto px-4 text-center">
-      <p class="text-gray-400">动漫推荐墙 · © 2024 丁思雨</p>
-      <p class="text-gray-500 text-sm mt-2">📧 2983712902@qq.com | 📍 福建省</p>
-    </div>
-  </footer>
+<div class="text-center mb-12">
+<div class="inline-block w-32 h-32 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-6 shadow-lg">
+<span class="text-6xl">👩‍🎓</span>
+</div>
+<h1 class="text-4xl font-bold text-white mb-3">丁思雨</h1>
+<p class="text-xl text-purple-300 mb-4">学生 | 人工智能技术应用专业</p>
+<div class="flex flex-wrap justify-center gap-4 text-gray-300 text-sm">
+<span>📧 2983712902@qq.com</span>
+<span>📱 13886227457</span>
+<span>📍 福建省</span>
+<span>🎓 大专在读</span>
+</div>
+</div>
 
-  <script src="js/main.js"></script>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+<div class="lg:col-span-2 space-y-6">
+
+<div class="card-hover bg-gradient-to-br from-gray-900/80 to-gray-800/80 rounded-2xl p-6 border border-purple-500/30">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-2xl">🎓</span>
+<h2 class="text-2xl font-bold text-white">教育背景</h2>
+</div>
+<div class="bg-gray-800/50 rounded-xl p-4">
+<h3 class="text-lg font-semibold text-white mb-2">福州软件职业技术学院</h3>
+<p class="text-purple-400 mb-1">人工智能技术应用专业</p>
+<p class="text-gray-400 text-sm">学历：大专 | 时间：2024年-至今</p>
+</div>
+</div>
+
+<div class="card-hover bg-gradient-to-br from-gray-900/80 to-gray-800/80 rounded-2xl p-6 border border-cyan-500/30">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-2xl">🏆</span>
+<h2 class="text-2xl font-bold text-white">荣誉证书</h2>
+</div>
+<div class="space-y-3">
+<div class="bg-gray-800/50 rounded-xl p-3"><span class="text-yellow-400">✨</span> <span class="text-white ml-2 text-sm">2024年度获福州软件职业技术学院青马工程结业证书</span></div>
+<div class="bg-gray-800/50 rounded-xl p-3"><span class="text-yellow-400">✨</span> <span class="text-white ml-2 text-sm">2025年获大学生暑期"三下乡"社会实践活动报告优秀奖</span></div>
+<div class="bg-gray-800/50 rounded-xl p-3"><span class="text-yellow-400">✨</span> <span class="text-white ml-2 text-sm">2025年度获"青春有担当"全国公益打卡活动证书</span></div>
+<div class="bg-gray-800/50 rounded-xl p-3"><span class="text-yellow-400">✨</span> <span class="text-white ml-2 text-sm">2025-2026学年被评为"优秀学生干部"</span></div>
+<div class="bg-gray-800/50 rounded-xl p-3"><span class="text-yellow-400">✨</span> <span class="text-white ml-2 text-sm">2025-2026学年上学期获院三等奖学金</span></div>
+<div class="bg-gray-800/50 rounded-xl p-3"><span class="text-yellow-400">✨</span> <span class="text-white ml-2 text-sm">2025-2026学年被评为"优秀体育干部"</span></div>
+</div>
+</div>
+
+<div class="card-hover bg-gradient-to-br from-gray-900/80 to-gray-800/80 rounded-2xl p-6 border border-pink-500/30">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-2xl">💼</span>
+<h2 class="text-2xl font-bold text-white">工作经历</h2>
+</div>
+<div class="text-center py-6">
+<span class="text-4xl mb-3 inline-block">📋</span>
+<p class="text-gray-400 text-sm">暂无正式工作经历，在校期间积极参与各类实践活动</p>
+</div>
+</div>
+
+</div>
+
+<div class="space-y-6">
+
+<div class="card-hover bg-gradient-to-br from-gray-900/80 to-gray-800/80 rounded-2xl p-6 border border-orange-500/30">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-2xl">💻</span>
+<h2 class="text-2xl font-bold text-white">专业技能</h2>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-sm mb-1"><span class="text-gray-300">机器学习</span><span class="text-purple-400">75%</span></div>
+<div class="h-2 bg-gray-700 rounded-full"><div class="h-full bg-gradient-to-r from-purple-600 to-pink-600 rounded-full" style="width:75%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><span class="text-gray-300">深度学习</span><span class="text-purple-400">65%</span></div>
+<div class="h-2 bg-gray-700 rounded-full"><div class="h-full bg-gradient-to-r from-purple-600 to-pink-600 rounded-full" style="width:65%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><span class="text-gray-300">Python</span><span class="text-cyan-400">80%</span></div>
+<div class="h-2 bg-gray-700 rounded-full"><div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width:80%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><span class="text-gray-300">数据分析</span><span class="text-cyan-400">70%</span></div>
+<div class="h-2 bg-gray-700 rounded-full"><div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width:70%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><span class="text-gray-300">HTML/CSS</span><span class="text-green-400">85%</span></div>
+<div class="h-2 bg-gray-700 rounded-full"><div class="h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full" style="width:85%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><span class="text-gray-300">JavaScript</span><span class="text-green-400">75%</span></div>
+<div class="h-2 bg-gray-700 rounded-full"><div class="h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full" style="width:75%"></div></div>
+</div>
+</div>
+</div>
+
+<div class="card-hover bg-gradient-to-br from-gray-900/80 to-gray-800/80 rounded-2xl p-6 border border-green-500/30">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-2xl">📊</span>
+<h2 class="text-2xl font-bold text-white">技能概述</h2>
+</div>
+<div class="space-y-2 text-gray-300 text-sm">
+<p>✓ 系统学习AI技术相关课程（机器学习、深度学习、Python数据分析）</p>
+<p>✓ 在校期间参与AI相关实训项目</p>
+<p>✓ 具备快速学习新技术的能力</p>
+<p>✓ 对AI在前端、软件测试等领域有浓厚兴趣</p>
+</div>
+</div>
+
+<div class="card-hover bg-gradient-to-br from-gray-900/80 to-gray-800/80 rounded-2xl p-6 border border-yellow-500/30">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-2xl">📁</span>
+<h2 class="text-2xl font-bold text-white">项目经验</h2>
+</div>
+<div class="text-center py-6">
+<span class="text-3xl mb-3 inline-block">📚</span>
+<p class="text-gray-400 text-sm">除了课堂项目外，暂无其他项目经验</p>
+<p class="text-gray-500 text-xs mt-2">持续学习中，积极寻找实践机会</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</main>
+
+<footer class="bg-gray-900/80 border-t border-gray-800 py-6 mt-12">
+<div class="container mx-auto px-4 text-center">
+<p class="text-gray-400">动漫推荐墙 · © 2024 丁思雨</p>
+<p class="text-gray-500 text-sm mt-2">📧 2983712902@qq.com | 📍 福建省</p>
+</div>
+</footer>
+
 </body>
 </html>
